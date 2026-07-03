@@ -1,0 +1,6 @@
+numpy
+opencv-python
+tflite-runtime
+RPi.GPIO
+adafruit-circuitpython-ssd1306
+Pillow
