@@ -3,10 +3,10 @@
 An embedded assistive navigation system built using a Raspberry Pi, computer vision, and multimodal feedback to enhance situational awareness for visually impaired users.
 
 <p align="center">
-    <img src="images/prototype_render.jpg" width="420" alt="HeliVision Prototype">
+    <img src="images/prototype_render.jpg" width="420" alt="HeliVision concept render">
 </p>
 
-The project explored multiple sensing modalities, including computer vision, ultrasonic sensors, and radar sensors. During development, several sensor-fusion prototypes were implemented and evaluated. Due to hardware integration challenges and stability considerations, the final working prototype focuses on a vision-based pipeline using the Raspberry Pi Camera, TensorFlow Lite object detection, OLED visualization, haptic feedback, and voice alerts.
+The project explored multiple sensing modalities, including computer vision, ultrasonic sensors, and radar sensors. During development, several sensor-fusion prototypes were implemented and evaluated. Due to hardware integration challenges and stability considerations, the final working prototype focuses on a vision-based pipeline using the Raspberry Pi Camera, TensorFlow Lite object detection, LED indicators, OLED visualization, and voice alerts. Motor feedback is demonstrated separately in `motor.py` and the experimental sensor script `ultra_test.py`.
 
 > **Project Background**
 >
@@ -41,7 +41,7 @@ Navigating busy roads presents numerous challenges for visually impaired individ
 
 HeliVision was developed as an assistive navigation prototype to improve environmental awareness using embedded computer vision.
 
-The system performs all inference locally on the Raspberry Pi using TensorFlow Lite, allowing it to operate without Internet connectivity. It interprets the user's surroundings and delivers immediate directional cues through voice alerts and haptic feedback, while an OLED display assists developers and caretakers with diagnostics.
+The system performs all inference locally on the Raspberry Pi using TensorFlow Lite, allowing it to operate without Internet connectivity. It interprets the user's surroundings and delivers immediate directional cues through voice alerts and LEDs, while an OLED display assists developers and caretakers with diagnostics.
 
 ---
 
@@ -60,7 +60,7 @@ The figure illustrates the placement of the Raspberry Pi, camera module, OLED di
 - Offline TensorFlow Lite inference
 - Real-time object detection using the Raspberry Pi Camera
 - Voice alerts using **espeak**
-- Haptic feedback for directional awareness
+- Separate motor and sensor experiments for haptic feedback
 - OLED visualization of detected objects
 - LED status indication
 - Automatic image cleanup service for storage management
@@ -74,7 +74,7 @@ The figure illustrates the placement of the Raspberry Pi, camera module, OLED di
 |------------|---------|--------|
 | Raspberry Pi | Main processing unit | Final |
 | Raspberry Pi Camera | Image acquisition | Final |
-| Haptic Motors | Physical vibration feedback | Final |
+| Haptic Motors | Physical vibration feedback | Separate test scripts |
 | OLED Display (I2C) | Development and diagnostic visualization | Final |
 | LEDs | Status and directional indication | Final |
 | Speaker / Earphones | Voice alerts via `espeak` | Final |
@@ -172,7 +172,7 @@ helivision/
 │   ├── prototype_render.jpg
 │   ├── helmet_layout.png
 │   ├── visor_layout.png
-│   └── gpio_connections.png
+│   └── connections.png
 │
 └── archive/
 ```
@@ -195,12 +195,11 @@ The system follows an asynchronous processing pipeline.
    Supported object classes such as vehicles and traffic signals are identified.
 
 4. **Position Estimation** 
-   The horizontal position of each bounding box determines whether an object is on the left, center, or right.
+   The horizontal position of each bounding box determines which of four LED regions contains the detection.
 
 5. **Feedback Generation**
 
    - Voice alerts using `espeak`
-   - Haptic vibration feedback
    - LED status indication
    - OLED visualization
 
@@ -215,7 +214,7 @@ The system follows an asynchronous processing pipeline.
 Clone the repository.
 
 ```bash
-git clone https://github.com/<username>/helivision.git
+git clone https://github.com/Arnavmangarapu/helivision.git
 cd helivision
 ```
 
@@ -400,6 +399,6 @@ This project formed the basis of the Indian patent application **HELIVISION** (A
 Patent Status:
 - Filed: 16 October 2025
 - Published: 28 November 2025
-- Current Status: Published application under examination
+- Publication lists Mangarapu Sree Arnav among the co-inventors.
 
 The repository contains the prototype implementation developed during the project and is shared for educational and research purposes.
